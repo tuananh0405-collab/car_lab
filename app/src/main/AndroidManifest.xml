@@ -2,7 +2,54 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- ============================================================
+         Step 12d: Custom Permission Declaration
+         ============================================================
+
+         LEARN: We define a custom permission that protects our service.
+         Only apps that DECLARE <uses-permission> for this permission
+         AND meet the protectionLevel requirements can bind.
+
+         The 3 protectionLevel options:
+           1. "normal"    — Any app can request. Granted automatically at install.
+                            NOT secure. Any app can access your service.
+
+           2. "dangerous" — User must explicitly grant at runtime (like Camera).
+                            Awkward for IPC — do you really want a popup?
+
+           3. "signature" — ONLY apps signed with the SAME signing key can hold
+                            this permission. Granted automatically at install.
+                            This is the BEST choice for trusted IPC.
+
+         WHY "signature"?
+           - In a real car, all system apps are signed with the platform key.
+           - Third-party apps have a different key → cannot get this permission.
+           - No user prompt needed — it's automatic and invisible.
+           - This is EXACTLY how AAOS protects car services:
+               android.car.permission.CAR_SPEED → protectionLevel="signature|privileged"
+
+         NOTE: In our dev setup, both modules (app + carclient) are built
+         from the same project and signed with the same debug key.
+         So the client WILL get the signature permission automatically.
+         On a real device with separately-signed apps, it would be denied.
+    -->
+    <permission
+        android:name="com.anhvt86.carlab.permission.BIND_CAR_SERVICE"
+        android:label="Bind to Car Service"
+        android:description="@string/permission_description"
+        android:protectionLevel="signature" />
+
+    <!-- LEARN: android:name tells Android which Application subclass to create
+         when this app's process starts. Without this, Android uses the default
+         android.app.Application which has no shared state.
+
+         WHY: This is required for CarControlApplication.onCreate() to be called,
+         which is where we will initialize shared objects like CarManager.
+
+         NOTE: The dot prefix ".CarControlApplication" means it will resolve to
+         the full class name using the namespace: com.anhvt86.carlab.server.CarControlApplication -->
     <application
+        android:name=".CarControlApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -20,6 +67,41 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- ============================================================
+             RemoteCarService — PROTECTED with custom permission
+             ============================================================
+
+             LEARN: The android:permission attribute on a <service> tag means:
+               "Any app that wants to bind to this service MUST hold this permission."
+
+             If a client calls bindService() WITHOUT holding this permission:
+               - bindService() returns FALSE
+               - SecurityException is logged in the system
+               - The client never gets a connection
+
+             This is LAYER 1 of security (manifest-level enforcement).
+             We also do LAYER 2 (runtime check) in the AIDL Stub code.
+
+             WHY TWO LAYERS?
+               - Manifest enforcement catches unauthorized bind attempts early
+               - Runtime checks catch attempts that bypass manifest (rare but possible)
+               - Defense-in-depth is a security best practice
+
+             In real AAOS:
+               <service android:name=".CarService"
+                   android:permission="android.car.permission.BIND_CAR_SERVICE"
+                   android:exported="true" />
+        -->
+        <service
+            android:name=".RemoteCarService"
+            android:exported="true"
+            android:permission="com.anhvt86.carlab.permission.BIND_CAR_SERVICE">
+            <intent-filter>
+                <action android:name="com.anhvt86.carlab.server.REMOTE_CAR_SERVICE" />
+            </intent-filter>
+        </service>
+
     </application>
 
 </manifest>

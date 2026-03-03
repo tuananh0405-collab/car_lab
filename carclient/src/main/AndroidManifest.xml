@@ -1,6 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- LEARN: Since Android 11 (API 30), apps cannot see other apps by default.
+         This is called "package visibility filtering".
+         Without this <queries> block, bindService() returns FALSE because
+         the client literally cannot discover the server app's package.
+
+         WHY this caused our binding failure:
+           - Client calls bindService() with package "com.anhvt86.carlab.server"
+           - Android checks: "Does this app declare it needs to see that package?"
+           - Without <queries>: Android says "I don't know that package" → returns false
+           - With <queries>: Android allows the interaction → binding succeeds
+
+         NOTE: This was introduced for privacy — apps shouldn't be able to
+         enumerate all installed apps on the device. -->
+    <queries>
+        <package android:name="com.anhvt86.carlab.server" />
+    </queries>
+
+    <!-- ============================================================
+         Step 12d: Request the custom permission
+         ============================================================
+
+         LEARN: The server defined a custom permission with protectionLevel="signature".
+         For the client to bind to the protected service, it MUST declare
+         <uses-permission> for that exact permission string.
+
+         HOW IT WORKS:
+           1. Server declares: <permission android:name="...BIND_CAR_SERVICE"
+                                   android:protectionLevel="signature" />
+           2. Server enforces: <service android:permission="...BIND_CAR_SERVICE" />
+           3. Client requests: <uses-permission android:name="...BIND_CAR_SERVICE" />
+           4. At install time, Android checks:
+              - Does the client's signing key match the server's?
+              - signature level: YES → permission GRANTED automatically
+              - If keys don't match → permission DENIED → bindService() fails
+
+         WHY THIS IS SECURE:
+           - In development: both modules share the debug signing key → works
+           - In production: only apps signed with the platform key can bind
+           - A random 3rd-party app can request this permission, but it will
+             be DENIED because their signing key doesn't match
+
+         In real AAOS:
+           <uses-permission android:name="android.car.permission.CAR_SPEED" />
+           Only apps signed with the platform key get this automatically.
+    -->
+    <uses-permission android:name="com.anhvt86.carlab.permission.BIND_CAR_SERVICE" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

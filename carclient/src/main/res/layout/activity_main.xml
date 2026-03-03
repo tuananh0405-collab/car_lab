@@ -1,19 +1,360 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="#1A1A2E">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical"
+        android:padding="12dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Top Bar: Title + Status + Bind/Unbind -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Car Client Monitor"
+                android:textSize="22sp"
+                android:textColor="#E94560"
+                android:textStyle="bold"
+                android:layout_marginEnd="12dp" />
+
+            <TextView
+                android:id="@+id/tvConnectionStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Disconnected"
+                android:textSize="16sp"
+                android:textColor="#AAAAAA" />
+
+            <Button
+                android:id="@+id/btnBind"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="76dp"
+                android:minWidth="120dp"
+                android:text="BIND"
+                android:textSize="18sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnUnbind"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="76dp"
+                android:minWidth="120dp"
+                android:text="UNBIND"
+                android:textSize="18sp"
+                android:enabled="false" />
+        </LinearLayout>
+
+        <!-- 3-column body -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- LEFT: Commands -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+                    <Button
+                        android:id="@+id/btnGetStatus"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Status"
+                        android:textSize="16sp"
+                        android:enabled="false"
+                        android:layout_marginEnd="4dp" />
+                    <Button
+                        android:id="@+id/btnGetVehicleState"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Vehicle"
+                        android:textSize="16sp"
+                        android:enabled="false" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+                    <Button
+                        android:id="@+id/btnLockDoors"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Lock"
+                        android:textSize="16sp"
+                        android:enabled="false"
+                        android:layout_marginEnd="4dp" />
+                    <Button
+                        android:id="@+id/btnUnlockDoors"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Unlock"
+                        android:textSize="16sp"
+                        android:enabled="false" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+                    <Button
+                        android:id="@+id/btnSetSpeed0"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Speed 0"
+                        android:textSize="16sp"
+                        android:enabled="false"
+                        android:layout_marginEnd="4dp" />
+                    <Button
+                        android:id="@+id/btnSetSpeed80"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Speed 80"
+                        android:textSize="16sp"
+                        android:enabled="false" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+                    <Button
+                        android:id="@+id/btnMediaPlay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Play"
+                        android:textSize="16sp"
+                        android:enabled="false"
+                        android:layout_marginEnd="4dp" />
+                    <Button
+                        android:id="@+id/btnMediaPause"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Pause"
+                        android:textSize="16sp"
+                        android:enabled="false" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/btnVolDown"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Vol -"
+                        android:textSize="16sp"
+                        android:enabled="false"
+                        android:layout_marginEnd="4dp" />
+                    <Button
+                        android:id="@+id/btnVolUp"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Vol +"
+                        android:textSize="16sp"
+                        android:enabled="false" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- MIDDLE: Tests -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="6dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Stress Tests"
+                    android:textSize="16sp"
+                    android:textColor="#FFA500"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="4dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+                    <Button
+                        android:id="@+id/btnRapidBindUnbind"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Rapid x5"
+                        android:textSize="16sp"
+                        android:layout_marginEnd="4dp" />
+                    <Button
+                        android:id="@+id/btnCallMultipleRapid"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="20 Calls"
+                        android:textSize="16sp"
+                        android:enabled="false" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+                    <Button
+                        android:id="@+id/btnBindWhileBound"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Double Bind"
+                        android:textSize="16sp"
+                        android:layout_marginEnd="4dp" />
+                    <Button
+                        android:id="@+id/btnUnbindWhileUnbound"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Double Unbind"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnCallAfterDisconnect"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="76dp"
+                    android:text="Call Dead Service"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Diagnostics"
+                    android:textSize="16sp"
+                    android:textColor="#00BCD4"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="4dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/btnStartScan"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Start Scan"
+                        android:textSize="16sp"
+                        android:enabled="false"
+                        android:layout_marginEnd="4dp" />
+                    <Button
+                        android:id="@+id/btnCancelScan"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="76dp"
+                        android:text="Cancel Scan"
+                        android:textSize="16sp"
+                        android:enabled="false" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- RIGHT: Output -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="4dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Output"
+                        android:textSize="16sp"
+                        android:textColor="#E94560"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/btnClearLog"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="56dp"
+                        android:text="Clear"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvOutput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="300dp"
+                    android:text=""
+                    android:textSize="13sp"
+                    android:textColor="#CCCCCC"
+                    android:fontFamily="monospace"
+                    android:padding="8dp"
+                    android:background="#0F3460" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

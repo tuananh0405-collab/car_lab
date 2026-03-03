@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace 'com.anhvt86.server'
+    namespace 'com.anhvt86.carlab.server'
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId "com.anhvt86.carlab"
+        applicationId "com.anhvt86.carlab.server"
         minSdk 28
         targetSdk 36
         versionCode 1
@@ -27,6 +27,12 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
+    }
+
+    // LEARN: Since AGP 8.0+, AIDL support must be explicitly enabled.
+    // Without this, .aidl files will be ignored and no Java code will be generated.
+    buildFeatures {
+        aidl true
     }
 }
 

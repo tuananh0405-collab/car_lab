@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'com.anhvt86.server.client'
+    namespace 'com.anhvt86.carlab.client'
     compileSdk {
         version = release(36)
     }
@@ -27,6 +27,13 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
+    }
+
+    // LEARN: The client also needs AIDL enabled so Gradle generates
+    // the proxy class (ICarService.Stub.Proxy) from the .aidl file.
+    // The client uses this proxy to make remote calls to the server.
+    buildFeatures {
+        aidl true
     }
 }
 

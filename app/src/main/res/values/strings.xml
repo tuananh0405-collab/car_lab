@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Car Control Center</string>
+    <string name="permission_description">Allows an app to bind to and communicate with the Car Service via AIDL.</string>
 </resources>

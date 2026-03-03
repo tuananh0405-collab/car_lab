@@ -1,4 +1,4 @@
-package com.anhvt86.server;
+package com.anhvt86.carlab.server;
 
 import android.content.Context;
 
@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
     public void useAppContext() {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertEquals("com.anhvt86.carlab", appContext.getPackageName());
+        assertEquals("com.anhvt86.carlab.server", appContext.getPackageName());
     }
 }
